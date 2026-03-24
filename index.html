@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briefing — Vietro Creative</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F9F8F6;
+      --surface: #FFFFFF;
+      --border: #E2E0D8;
+      --border-strong: #C8C5BB;
+      --text-primary: #1A1916;
+      --text-secondary: #6B6860;
+      --text-tertiary: #A09D96;
+      --accent: #534AB7;
+      --accent-light: #EEEDFE;
+      --accent-mid: #7F77DD;
+      --accent-dark: #3C3489;
+      --danger: #D85A30;
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .form-header {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1rem;
+    }
+
+    .form-header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--text-primary);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-header h1 em { font-style: italic; }
+
+    .form-header p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Sections */
+    .section { margin-bottom: 2.25rem; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Fields */
+    .field { margin-bottom: 1.25rem; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .field label .req { color: var(--danger); margin-left: 2px; }
+
+    .field label .hint {
+      font-weight: 400;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      margin-left: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text-primary);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+      appearance: none;
+    }
+
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23A09D96' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent-mid);
+      box-shadow: 0 0 0 3px rgba(127, 119, 221, 0.12);
+    }
+
+    .field input.error,
+    .field select.error,
+    .field textarea.error {
+      border-color: var(--danger);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.6;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent-light);
+      border-color: var(--accent-mid);
+      color: var(--accent-dark);
+      font-weight: 500;
+    }
+
+    .chips.error .chip:not(.active) {
+      border-color: var(--danger);
+    }
+
+    /* Deadline cards */
+    .deadline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .deadline-card {
+      padding: 12px 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+      user-select: none;
+    }
+
+    .deadline-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .deadline-card .d-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .deadline-card .d-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .deadline-card.active {
+      background: var(--accent-light);
+      border-color: var(--accent-mid);
+    }
+
+    .deadline-card.active .d-label { color: var(--accent-dark); }
+    .deadline-card.active .d-sub { color: var(--accent-mid); }
+
+    .deadline-grid.error .deadline-card:not(.active) {
+      border-color: var(--danger);
+    }
+
+    /* Submit area */
+    .submit-row {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .submit-note {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+    }
+
+    .btn-submit {
+      padding: 13px 30px;
+      background: var(--accent);
+      color: #EEEDFE;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-submit:hover { background: var(--accent-dark); }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* Success state */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 5rem 1rem;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--accent-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 22px;
+    }
+
+    .success-state h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .success-state p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .form-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* Responsive */
+    @media (max-width: 540px) {
+      .form-header h1 { font-size: 28px; }
+      .two-col { grid-template-columns: 1fr; }
+      .deadline-grid { grid-template-columns: 1fr 1fr; }
+      .submit-row { flex-direction: column; align-items: stretch; }
+      .btn-submit { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <header class="form-header">
+      <div class="brand">Vietro Creative — Briefing</div>
+      <h1>Vamos criar algo <em>juntos</em></h1>
+      <p>Preencha as informações abaixo para que possamos entender seu projeto<br>e montar uma proposta sob medida para você.</p>
+    </header>
+
+    <div id="form-content">
+
+      <!-- Sobre você -->
+      <div class="section">
+        <div class="section-label">Sobre você</div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Seu nome <span class="req">*</span></label>
+            <input type="text" id="nome" placeholder="Como prefere ser chamado?" />
+          </div>
+          <div class="field">
+            <label>Empresa / marca <span class="req">*</span></label>
+            <input type="text" id="empresa" placeholder="Nome da empresa ou projeto" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Segmento <span class="req">*</span></label>
+            <select id="segmento">
+              <option value="" disabled selected>Selecione o segmento</option>
+              <option>Saúde / Clínica</option>
+              <option>Imobiliário / Construtora</option>
+              <option>Educação</option>
+              <option>Varejo / E-commerce</option>
+              <option>Indústria / B2B</option>
+              <option>Turismo / Hospitalidade</option>
+              <option>Serviços Profissionais</option>
+              <option>Gastronomia</option>
+              <option>Moda / Beleza</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>WhatsApp / e-mail <span class="req">*</span></label>
+            <input type="text" id="contato" placeholder="Melhor forma de retorno" />
+          </div>
+        </div>
+      </div>
+
+      <!-- O projeto -->
+      <div class="section">
+        <div class="section-label">O projeto</div>
+
+        <div class="field">
+          <label>O que você precisa? <span class="req">*</span> <span class="hint">Pode selecionar mais de um</span></label>
+          <div class="chips" id="tipo-chips">
+            <div class="chip" data-val="video-institucional">Vídeo institucional</div>
+            <div class="chip" data-val="reels-social">Reels / conteúdo social</div>
+            <div class="chip" data-val="drone">Imagens com drone</div>
+            <div class="chip" data-val="evento">Cobertura de evento</div>
+            <div class="chip" data-val="gestao-conteudo">Gestão de conteúdo</div>
+            <div class="chip" data-val="branding">Branding / identidade</div>
+            <div class="chip" data-val="estrategia">Estratégia digital</div>
+            <div class="chip" data-val="outro">Outro</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Contexto e objetivo <span class="req">*</span></label>
+          <textarea id="contexto" placeholder="O que está acontecendo na sua empresa agora? Qual resultado você quer alcançar com esse projeto?"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Referências ou ideias <span class="hint">opcional</span></label>
+          <textarea id="referencias" style="min-height: 64px;" placeholder="Links, exemplos que admira, estilo visual que gosta..."></textarea>
+        </div>
+      </div>
+
+      <!-- Logística -->
+      <div class="section">
+        <div class="section-label">Logística</div>
+
+        <div class="field">
+          <label>Onde será realizado? <span class="req">*</span></label>
+          <input type="text" id="local" placeholder="Cidade / Estado — ou totalmente remoto?" />
+        </div>
+
+        <div class="field">
+          <label>Prazo desejado <span class="req">*</span></label>
+          <div class="deadline-grid" id="deadline">
+            <div class="deadline-card" data-val="urgente">
+              <span class="d-label">Urgente</span>
+              <span class="d-sub">até 1 semana</span>
+            </div>
+            <div class="deadline-card" data-val="curto">
+              <span class="d-label">Curto</span>
+              <span class="d-sub">2–3 semanas</span>
+            </div>
+            <div class="deadline-card" data-val="normal">
+              <span class="d-label">Normal</span>
+              <span class="d-sub">1–2 meses</span>
+            </div>
+            <div class="deadline-card" data-val="flexivel">
+              <span class="d-label">Flexível</span>
+              <span class="d-sub">sem pressa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Expectativa de investimento <span class="hint">opcional, mas ajuda muito</span></label>
+          <input type="text" id="budget" placeholder="Ex: R$ 5.000, até R$ 10k, ainda não sei... fique à vontade" />
+        </div>
+      </div>
+
+      <!-- Observações -->
+      <div class="section">
+        <div class="section-label">Mais alguma coisa?</div>
+        <div class="field">
+          <label>Observações ou restrições <span class="hint">opcional</span></label>
+          <textarea id="obs" style="min-height: 64px;" placeholder="Algo importante que devemos saber? Restrições de prazo, pessoas envolvidas..."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <div class="submit-note">Retornamos em até<br>1 dia útil após o envio.</div>
+        <button class="btn-submit" onclick="submitForm()">Enviar briefing →</button>
+      </div>
+
+    </div><!-- /form-content -->
+
+    <!-- Success -->
+    <div class="success-state" id="success">
+      <div class="success-icon">✦</div>
+      <h2>Briefing recebido!</h2>
+      <p>Obrigado pelo seu tempo.<br>Em breve entramos em contato para começar a construir sua proposta.</p>
+    </div>
+
+    <footer class="form-footer">
+      Vietro Creative · Anápolis, GO
+    </footer>
+
+  </div><!-- /page-wrap -->
+
+  <script>
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => chip.classList.toggle('active'));
+    });
+
+    document.querySelectorAll('#deadline .deadline-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#deadline .deadline-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        document.getElementById('deadline').classList.remove('error');
+      });
+    });
+
+    ['nome','empresa','segmento','contato','contexto','local'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        if (this.value.trim()) this.classList.remove('error');
+      });
+    });
+
+    function submitForm() {
+      let valid = true;
+
+      ['nome','empresa','segmento','contato','contexto','local'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.classList.add('error');
+          valid = false;
+        }
+      });
+
+      const tiposAtivos = document.querySelectorAll('#tipo-chips .chip.active');
+      if (tiposAtivos.length === 0) {
+        document.getElementById('tipo-chips').classList.add('error');
+        valid = false;
+      }
+
+      const deadlineAtivo = document.querySelector('#deadline .deadline-card.active');
+      if (!deadlineAtivo) {
+        document.getElementById('deadline').classList.add('error');
+        valid = false;
+      }
+
+      if (!valid) {
+        const firstError = document.querySelector('.error');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const tipos = [...tiposAtivos].map(c => c.dataset.val).join(', ');
+
+      const dados = {
+        nome: document.getElementById('nome').value,
+        empresa: document.getElementById('empresa').value,
+        segmento: document.getElementById('segmento').value,
+        contato: document.getElementById('contato').value,
+        tipos,
+        contexto: document.getElementById('contexto').value,
+        referencias: document.getElementById('referencias').value || '—',
+        local: document.getElementById('local').value,
+        prazo: deadlineAtivo.dataset.val,
+        budget: document.getElementById('budget').value || '—',
+        obs: document.getElementById('obs').value || '—',
+      };
+
+      console.log('BRIEFING VIETRO:', dados);
+
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
